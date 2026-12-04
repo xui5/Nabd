@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyze | NABD نبض</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<script>
+const savedLang=localStorage.getItem("nabd.lang")||"en";
+document.documentElement.lang=savedLang;
+document.documentElement.dir=savedLang==="ar"?"rtl":"ltr";
+</script>
+</head>
+
+<body data-page="analyze">
+
+<button class="burger" id="burger" aria-label="Menu">
+<span></span><span></span><span></span>
+</button>
+
+<div class="ovl" id="ovl"></div>
+
+<aside class="sidebar" id="sidebar">
+<div class="logo">
+<img src="logo1.jpeg" alt="NABD">
+<small>Smart Human Resources<br>Analytics Platform</small>
+</div>
+
+<nav class="nav">
+<a href="index.html"><i class="fa-solid fa-house"></i><span data-i18n="Dashboard">Dashboard</span></a>
+<a href="analyze.html" class="active"><i class="fa-solid fa-chart-column"></i><span data-i18n="Analyze">Analyze</span></a>
+<a href="reports.html"><i class="fa-regular fa-file-lines"></i><span data-i18n="Reports">Reports</span></a>
+<a href="settings.html"><i class="fa-solid fa-gear"></i><span data-i18n="Settings">Settings</span></a>
+</nav>
+
+<div class="team">
+<div class="av"><i class="fa-regular fa-building"></i></div>
+<div><b>NABD Team</b><span data-i18n="Company Account">Company Account</span></div>
+</div>
+</aside>
+
+<main class="main">
+
+<div class="head">
+<div>
+<h1 data-i18n="Analyze">Analyze</h1>
+<p data-i18n="AnalyzeSubtitle">Analyze employee feedback to identify key workplace issues and insights.</p>
+</div>
+
+<div class="tools">
+
+<div class="language-switch">
+<i class="fa-solid fa-globe"></i>
+<select id="globalLang" aria-label="Language">
+<option value="en">English</option>
+<option value="ar">العربية</option>
+</select>
+</div>
+
+<button class="sel" data-menu="period">
+<i class="fa-regular fa-calendar"></i>
+<span class="lbl">Last 30 Days</span>
+<i class="fa-solid fa-chevron-down"></i>
+</button>
+
+<button class="sel" data-menu="company">
+<i class="fa-regular fa-building"></i>
+<span class="lbl">Masar Company</span>
+<i class="fa-solid fa-chevron-down"></i>
+</button>
+
+<button class="bell" id="bell" aria-label="Notifications">
+<i class="fa-regular fa-bell"></i><span class="bell-dot"></span>
+</button>
+
+<a class="avatar" href="settings.html#account" aria-label="Account Settings">
+<i class="fa-solid fa-user"></i>
+</a>
+
+</div>
+</div>
+
+<section class="grid g4">
+
+<div class="card stat">
+<div class="ico"><i class="fa-solid fa-users"></i></div>
+<div class="grow">
+<div class="l" data-i18n="Responses">Responses</div>
+<div class="v"><span id="responses">428</span></div>
+</div>
+</div>
+
+<div class="card stat">
+<div class="ico"><i class="fa-solid fa-chart-column"></i></div>
+<div class="grow">
+<div class="l" data-i18n="Satisfaction Rate">Satisfaction Rate</div>
+<div class="v"><span id="analyzeSat">78%</span><span class="chip up">▲ +6%</span></div>
+</div>
+</div>
+
+<div class="card stat">
+<div class="ico"><i class="fa-solid fa-triangle-exclamation"></i></div>
+<div class="grow">
+<div class="l" data-i18n="Key Issues Detected">Key Issues Detected</div>
+<div class="v"><span id="analyzeIssues">4</span></div>
+</div>
+</div>
+
+<div class="card stat">
+<div class="ico"><i class="fa-solid fa-bullseye"></i></div>
+<div class="grow">
+<div class="l" data-i18n="Analysis Coverage">Analysis Coverage</div>
+<div class="v"><span id="coverage">92%</span></div>
+</div>
+</div>
+
+</section>
+
+<section class="grid g2b">
+
+<div class="card">
+<h2 data-i18n="Sentiment Analysis">Sentiment Analysis</h2>
+<div class="donut-wrap">
+<div class="donut">
+<canvas id="sentAnalyze"></canvas>
+<div class="c"><b id="analyzeDonutTotal">428</b><span data-i18n="Responses">Responses</span></div>
+</div>
+<div class="legend">
+<div><em style="background:#4ade80"></em><span data-i18n="Positive">Positive</span><span id="anPositive">56% (240)</span></div>
+<div><em style="background:#8b5cf6"></em><span data-i18n="Negative">Negative</span><span id="anNegative">28% (120)</span></div>
+<div><em style="background:#b4b0c8"></em><span data-i18n="Neutral">Neutral</span><span id="anNeutral">16% (68)</span></div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2 data-i18n="Recurring Workplace Topics">Recurring Workplace Topics</h2>
+<div class="bars" id="recurringTopics">
+<div class="row"><i class="ic fa-solid fa-briefcase"></i><span data-i18n="Workload Pressure">Workload Pressure</span><div class="tr"><b style="width:100%"></b></div><span class="pc">32%</span></div>
+<div class="row"><i class="ic fa-regular fa-comment"></i><span data-i18n="Communication">Communication</span><div class="tr"><b style="width:75%"></b></div><span class="pc">24%</span></div>
+<div class="row"><i class="ic fa-solid fa-award"></i><span data-i18n="Recognition Rewards">Recognition & Rewards</span><div class="tr"><b style="width:56%"></b></div><span class="pc">18%</span></div>
+<div class="row"><i class="ic fa-solid fa-scale-balanced"></i><span data-i18n="Work Life Balance">Work-Life Balance</span><div class="tr"><b style="width:44%"></b></div><span class="pc">14%</span></div>
+<div class="row"><i class="ic fa-solid fa-seedling"></i><span data-i18n="Career Development">Career Development</span><div class="tr"><b style="width:38%"></b></div><span class="pc">12%</span></div>
+</div>
+</div>
+
+</section>
+
+<section class="grid g2b">
+
+<div class="card">
+<h2 data-i18n="Keyword Insights">Keyword Insights</h2>
+<div class="cloud">
+<span class="lg" data-i18n="Communication">Communication</span>
+<span class="sm" data-i18n="Support">Support</span>
+<span class="sm" data-i18n="Balance">Balance</span>
+<span class="sm" data-i18n="Management">Management</span>
+<span class="sm" data-i18n="Deadlines">Deadlines</span>
+<span class="xl" data-i18n="Workload">Workload</span>
+<span class="sm" data-i18n="Recognition">Recognition</span>
+<span class="sm" data-i18n="Growth">Growth</span>
+<span class="sm" data-i18n="Team">Team</span>
+<span class="sm" data-i18n="Tasks">Tasks</span>
+<span class="sm" data-i18n="Flexibility">Flexibility</span>
+</div>
+</div>
+
+<div class="card">
+<h2 data-i18n="Sentiment Trend">Sentiment Trend</h2>
+<div class="chart sm"><canvas id="sentTrend"></canvas></div>
+<div class="legend horizontal">
+<div><em style="background:#4ade80"></em><span data-i18n="Positive">Positive</span></div>
+<div><em style="background:#a78bfa"></em><span data-i18n="Negative">Negative</span></div>
+<div><em style="background:#b4b0c8"></em><span data-i18n="Neutral">Neutral</span></div>
+</div>
+</div>
+
+</section>
+
+<section class="card finding">
+
+<h2><i class="fa-regular fa-lightbulb"></i><span data-i18n="Key Findings Recommendations">Key Findings & Recommendations</span></h2>
+
+<ul class="list dot">
+<li id="finding1" data-i18n="Finding1">Workload pressure is the most common concern (32%).</li>
+<li id="finding2" data-i18n="Finding2">Improve internal communication between teams (24%).</li>
+<li id="finding3" data-i18n="Finding3">Review task distribution and consider workload balance.</li>
+</ul>
+
+<div class="acts">
+<a class="btn pri" href="reports.html">
+<span data-i18n="View Full Report">View Full Report</span>
+<i class="fa-solid fa-arrow-right"></i>
+</a>
+
+<button class="btn" id="expBtn">
+<i class="fa-solid fa-file-pdf"></i>
+<span data-i18n="Export Report">Export Report</span>
+</button>
+</div>
+
+</section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

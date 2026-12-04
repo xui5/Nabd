@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports | NABD نبض</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<script>
+const savedLang=localStorage.getItem("nabd.lang")||"en";
+document.documentElement.lang=savedLang;
+document.documentElement.dir=savedLang==="ar"?"rtl":"ltr";
+</script>
+</head>
+
+<body data-page="reports">
+
+<button class="burger" id="burger" aria-label="Menu">
+<span></span><span></span><span></span>
+</button>
+<div class="ovl" id="ovl"></div>
+
+<aside class="sidebar" id="sidebar">
+<div class="logo">
+<img src="logo1.jpeg" alt="NABD">
+<small>Smart Human Resources<br>Analytics Platform</small>
+</div>
+
+<nav class="nav">
+<a href="index.html"><i class="fa-solid fa-house"></i><span data-i18n="Dashboard">Dashboard</span></a>
+<a href="analyze.html"><i class="fa-solid fa-chart-column"></i><span data-i18n="Analyze">Analyze</span></a>
+<a href="reports.html" class="active"><i class="fa-regular fa-file-lines"></i><span data-i18n="Reports">Reports</span></a>
+<a href="settings.html"><i class="fa-solid fa-gear"></i><span data-i18n="Settings">Settings</span></a>
+</nav>
+
+<div class="team">
+<div class="av"><i class="fa-regular fa-building"></i></div>
+<div><b>NABD Team</b><span data-i18n="Company Account">Company Account</span></div>
+</div>
+</aside>
+
+<main class="main">
+
+<div class="head">
+<div class="report-heading">
+<i class="fa-regular fa-file-lines"></i>
+<div>
+<h1 data-i18n="Reports">Reports</h1>
+<p data-i18n="ReportSubtitle">HR Analysis Report & Recommendations</p>
+</div>
+</div>
+
+<div class="tools">
+<div class="language-switch">
+<i class="fa-solid fa-globe"></i>
+<select id="globalLang" aria-label="Language">
+<option value="en">English</option>
+<option value="ar">العربية</option>
+</select>
+</div>
+
+<button class="bell" id="bell" aria-label="Notifications">
+<i class="fa-regular fa-bell"></i><span class="bell-dot"></span>
+</button>
+
+<a class="avatar" href="settings.html#account" aria-label="Account Settings">
+<i class="fa-solid fa-user"></i>
+</a>
+</div>
+</div>
+
+<div class="filter-row">
+<div class="tools">
+
+<button class="sel" data-menu="company">
+<i class="fa-regular fa-building"></i>
+<span data-i18n="Company">Company:</span>
+<span class="lbl">Masar Company</span>
+<i class="fa-solid fa-chevron-down"></i>
+</button>
+
+<button class="sel" data-menu="period">
+<i class="fa-regular fa-calendar"></i>
+<span data-i18n="Period">Period:</span>
+<span class="lbl">Jan 2026 – Mar 2026</span>
+<i class="fa-solid fa-chevron-down"></i>
+</button>
+
+</div>
+
+<button class="btn pri" id="expBtn">
+<i class="fa-solid fa-download"></i>
+<span data-i18n="Export Report">Export Report</span>
+</button>
+</div>
+
+<section class="card banner">
+<i class="bi fa-regular fa-building"></i>
+
+<div>
+<h3 data-i18n="HR Analytics Report">HR Analytics Report</h3>
+<p class="banner-company">Masar Company</p>
+</div>
+
+<div class="sep"></div>
+
+<div>
+<p><span data-i18n="Report Period">Report Period:</span> <span id="reportPeriod">Jan 2026 – Mar 2026</span></p>
+<p><span data-i18n="Respondents">Respondents:</span> <span id="respondents">428</span> <span data-i18n="Employees">Employees</span> (86% <span data-i18n="Response Rate">Response Rate</span>)</p>
+</div>
+</section>
+
+<section class="grid g4 report-stats">
+
+<div class="card stat">
+<div class="ico"><i class="fa-solid fa-users"></i></div>
+<div class="grow">
+<div class="l" data-i18n="Employee Satisfaction">Employee Satisfaction</div>
+<div class="v"><span id="reportSat">78%</span><span class="chip up">▲ +6%</span></div>
+</div>
+</div>
+
+<div class="card stat">
+<div class="ico"><i class="fa-solid fa-rotate"></i></div>
+<div class="grow">
+<div class="l" data-i18n="Turnover Rate">Turnover Rate</div>
+<div class="v"><span id="turnover">12%</span><span class="chip down">▼ -4%</span></div>
+</div>
+</div>
+
+<div class="card stat">
+<div class="ico"><i class="fa-regular fa-message"></i></div>
+<div class="grow">
+<div class="l" data-i18n="Survey Responses">Survey Responses</div>
+<div class="v"><span id="surveyResponses">428</span></div>
+</div>
+</div>
+
+<div class="card stat">
+<div class="ico"><i class="fa-solid fa-arrow-trend-up"></i></div>
+<div class="grow">
+<div class="l" data-i18n="Engagement Score">Engagement Score</div>
+<div class="v"><span id="engagement">+14%</span></div>
+</div>
+</div>
+
+</section>
+
+<section class="grid g2b">
+
+<div class="card">
+<h2 data-i18n="Employee Satisfaction Trend">Employee Satisfaction Trend</h2>
+<div class="chart"><canvas id="trendReport"></canvas></div>
+</div>
+
+<div class="card">
+<h2 data-i18n="Top Workplace Issues">Top Workplace Issues</h2>
+
+<div class="bars" id="reportIssues">
+<div class="row"><i class="ic fa-solid fa-briefcase"></i><span data-i18n="Workload">Workload & Pressure</span><div class="tr"><b style="width:100%"></b></div><span class="pc">34%</span></div>
+<div class="row"><i class="ic fa-regular fa-comment"></i><span data-i18n="Communication">Communication</span><div class="tr"><b style="width:70%"></b></div><span class="pc">24%</span></div>
+<div class="row"><i class="ic fa-solid fa-scale-balanced"></i><span data-i18n="Fair Task Distribution">Fair Task Distribution</span><div class="tr"><b style="width:52%"></b></div><span class="pc">18%</span></div>
+<div class="row"><i class="ic fa-solid fa-arrow-trend-up"></i><span data-i18n="Career Growth">Career Growth</span><div class="tr"><b style="width:40%"></b></div><span class="pc">14%</span></div>
+<div class="row"><i class="ic fa-regular fa-heart"></i><span data-i18n="Work Life Balance">Work-Life Balance</span><div class="tr"><b style="width:30%"></b></div><span class="pc">10%</span></div>
+</div>
+</div>
+
+</section>
+
+<section class="grid g2b">
+
+<div class="card">
+<h2><i class="fa-solid fa-bullseye"></i><span data-i18n="Key Findings">Key Findings</span></h2>
+
+<ul class="list dot">
+<li id="reportFinding1" data-i18n="ReportFinding1">Overall employee satisfaction is 78%.</li>
+<li id="reportFinding2" data-i18n="ReportFinding2">Workload and pressure are the most frequent concerns.</li>
+<li id="reportFinding3" data-i18n="ReportFinding3">Turnover rate decreased to 12%.</li>
+<li id="reportFinding4" data-i18n="ReportFinding4">Employees show higher engagement overall.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2><i class="fa-regular fa-lightbulb"></i><span data-i18n="Recommendations">Recommendations</span></h2>
+
+<ul class="list chk">
+<li><i class="fa-solid fa-check"></i><span data-i18n="Recommendation1">Balance workload and review task distribution.</span></li>
+<li><i class="fa-solid fa-check"></i><span data-i18n="Recommendation2">Improve internal communication and manager feedback.</span></li>
+<li><i class="fa-solid fa-check"></i><span data-i18n="Recommendation3">Provide clear career development opportunities.</span></li>
+<li><i class="fa-solid fa-check"></i><span data-i18n="Recommendation4">Consider flexible work arrangements.</span></li>
+</ul>
+</div>
+
+</section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings | NABD نبض</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<script>
+const savedLang=localStorage.getItem("nabd.lang")||"en";
+document.documentElement.lang=savedLang;
+document.documentElement.dir=savedLang==="ar"?"rtl":"ltr";
+</script>
+</head>
+
+<body data-page="settings">
+
+<button class="burger" id="burger" aria-label="Menu">
+<span></span><span></span><span></span>
+</button>
+
+<div class="ovl" id="ovl"></div>
+
+<aside class="sidebar" id="sidebar">
+<div class="logo">
+<img src="logo1.jpeg" alt="NABD">
+<small>Smart Human Resources<br>Analytics Platform</small>
+</div>
+
+<nav class="nav">
+<a href="index.html"><i class="fa-solid fa-house"></i><span data-i18n="Dashboard">Dashboard</span></a>
+<a href="analyze.html"><i class="fa-solid fa-chart-column"></i><span data-i18n="Analyze">Analyze</span></a>
+<a href="reports.html"><i class="fa-regular fa-file-lines"></i><span data-i18n="Reports">Reports</span></a>
+<a href="settings.html" class="active"><i class="fa-solid fa-gear"></i><span data-i18n="Settings">Settings</span></a>
+</nav>
+
+<div class="team">
+<div class="av"><i class="fa-regular fa-building"></i></div>
+<div><b>NABD Team</b><span data-i18n="Company Account">Company Account</span></div>
+</div>
+</aside>
+
+<main class="main">
+
+<div class="head">
+<div>
+<h1 data-i18n="Settings">Settings</h1>
+<p data-i18n="SettingsSubtitle">Manage your account, company and notification preferences.</p>
+</div>
+
+<div class="tools">
+
+<div class="language-switch">
+<i class="fa-solid fa-globe"></i>
+<select id="globalLang" aria-label="Language">
+<option value="en">English</option>
+<option value="ar">العربية</option>
+</select>
+</div>
+
+<button class="bell" id="bell" aria-label="Notifications">
+<i class="fa-regular fa-bell"></i><span class="bell-dot"></span>
+</button>
+
+<a class="avatar" href="#account" aria-label="Account Settings">
+<i class="fa-solid fa-user"></i>
+</a>
+
+</div>
+</div>
+
+<section class="grid g2b">
+
+<div class="card" id="account">
+<h2><i class="fa-regular fa-user"></i><span data-i18n="Account">Account</span></h2>
+
+<div class="form">
+<label>
+<span data-i18n="Full name">Full name</span>
+<input type="text" name="fullName" value="NABD Team">
+</label>
+
+<label>
+<span data-i18n="Email">Email</span>
+<input type="email" name="email" value="team@nabd.com">
+</label>
+
+<label>
+<span data-i18n="Password">Password</span>
+<input type="password" name="password" value="12345678">
+</label>
+</div>
+</div>
+
+<div class="card">
+<h2><i class="fa-regular fa-building"></i><span data-i18n="Company">Company</span></h2>
+
+<div class="form">
+<label>
+<span data-i18n="Company name">Company name</span>
+<input type="text" name="companyName" value="Masar Company">
+</label>
+
+<label>
+<span data-i18n="Default period">Default period</span>
+<select name="defaultPeriod" id="defaultPeriod">
+<option value="1m">Last Month</option>
+<option value="3m" selected>Last 3 Months</option>
+<option value="6m">Last 6 Months</option>
+<option value="1y">Last Year</option>
+</select>
+</label>
+
+<label>
+<span data-i18n="Language">Language</span>
+<select id="langSel">
+<option value="en">English</option>
+<option value="ar">العربية</option>
+</select>
+</label>
+</div>
+</div>
+
+</section>
+
+<section class="grid g2b">
+
+<div class="card">
+<h2><i class="fa-regular fa-bell"></i><span data-i18n="Notifications">Notifications</span></h2>
+
+<label class="sw">
+<span><span data-i18n="Weekly report">Weekly report</span><small data-i18n="WeeklyDesc">Receive a summary every Sunday</small></span>
+<input type="checkbox" name="weekly" checked>
+<span class="tg"></span>
+</label>
+
+<label class="sw">
+<span><span data-i18n="Issue alerts">Issue alerts</span><small data-i18n="IssueDesc">Notify me when a new key issue is detected</small></span>
+<input type="checkbox" name="alerts" checked>
+<span class="tg"></span>
+</label>
+
+<label class="sw">
+<span><span data-i18n="Low satisfaction warning">Low satisfaction warning</span><small data-i18n="WarningDesc">Alert when satisfaction drops below 70%</small></span>
+<input type="checkbox" name="warning">
+<span class="tg"></span>
+</label>
+</div>
+
+<div class="card">
+<h2><i class="fa-solid fa-sliders"></i><span data-i18n="Preferences">Preferences</span></h2>
+
+<label class="sw">
+<span><span data-i18n="Animations">Animations</span><small data-i18n="AnimationsDesc">Animate charts and numbers</small></span>
+<input type="checkbox" name="animations" checked>
+<span class="tg"></span>
+</label>
+
+<label class="sw">
+<span><span data-i18n="Share reports with managers">Share reports with managers</span><small data-i18n="ShareDesc">Allow managers to open exported reports</small></span>
+<input type="checkbox" name="sharing">
+<span class="tg"></span>
+</label>
+
+<label class="sw">
+<span><span data-i18n="Two-step sign in">Two-step sign in</span><small data-i18n="TwoStepDesc">Ask for a code when signing in</small></span>
+<input type="checkbox" name="twoStep" checked>
+<span class="tg"></span>
+</label>
+</div>
+
+</section>
+
+<div class="settings-actions">
+<button class="btn" type="button" id="cancelBtn">
+<span data-i18n="Cancel">Cancel</span>
+</button>
+
+<button class="btn pri" type="button" id="saveBtn">
+<i class="fa-solid fa-floppy-disk"></i>
+<span data-i18n="Save changes">Save changes</span>
+</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
